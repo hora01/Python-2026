@@ -1,0 +1,20 @@
+# La computadora elige un número entre 1 y 10
+numero_secreto = random.randint(1, 10)
+
+intentos = 0
+
+while True:
+    try:
+        usuario = int(input("Adiviná el número (1 al 10): "))
+        intentos += 1
+
+        if usuario < numero_secreto:
+            print("Muy bajo. Probá de nuevo.")
+        elif usuario > numero_secreto:
+            print("Muy alto. Probá de nuevo.")
+        else:
+            print(f"Correcto! Adivinaste en {intentos} intentos.")
+            break
+
+    except ValueError:
+        print("Ingresá un número válido.")
